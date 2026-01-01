@@ -13,7 +13,6 @@ import logging
 
 logger = logging.getLogger(__file__)
 
-# --- Google Drive Auth SCOPES --- #
 SCOPES = ["https://www.googleapis.com/auth/drive.readonly"]
 
 
@@ -114,7 +113,6 @@ def upload_google_drive_s3(googledrive_folder: str, s3_region: str, s3_upload_ur
     """
 
     # --- Google Drive Auth (Service Account) --- #
-    # --- Google Drive Auth (Service Account) --- #
     creds = get_service_account_creds_from_s3(s3_credential_uri, scopes=SCOPES, region=s3_region)
     service = build("drive", "v3", credentials=creds)
 
@@ -144,4 +142,4 @@ def upload_google_drive_s3(googledrive_folder: str, s3_region: str, s3_upload_ur
         upload_to_s3(file_stream, file["name"], s3_client, s3_bucket, s3_prefix)  # type:ignore
         file_stream.close()
 
-    print(f"Uploaded {len(files)} file(s) to S3 bucket '{s3_upload_uri}'.")
+    logger.info(f"Uploaded {len(files)} file(s) to S3 bucket '{s3_upload_uri}'.")
